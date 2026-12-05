@@ -1,0 +1,9 @@
+# Replay Demo smoke test: start, walk right, jump, then press "R" (button Y) to watch the replay
+10 touch 160 120
+14 touch up
+40 btn RIGHT down
+70 btn A down
+72 btn A up
+130 btn RIGHT up
+150 btn Y down
+152 btn Y up

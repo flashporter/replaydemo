@@ -1,0 +1,22 @@
+{
+  "why": "the game's texts name keyboard keys or the mouse; on the console they name its buttons (port.json keys). ADAPTATION: the console has no keyboard and no mouse.",
+  "code": [
+    {
+      "was": "click to test",
+      "now": "press A to test",
+      "in": "MenuState",
+      "why": "the mouse button is A in the menu"
+    },
+    {
+      "was": "Recording: Arrow Keys : move, X : jump, R : replay\nMouse move and click will also be recorded",
+      "now": "Recording: D-Pad : move, A : jump, Y : replay\nStylus moves and taps will also be recorded",
+      "in": "PlayState",
+      "why": "the arrow keys are the D-Pad, X is A, R is Y, the mouse is the stylus"
+    },
+    {
+      "was": "Replaying: Press any key or mouse button to stop and record again",
+      "now": "Replaying: Press any button or touch the screen to stop and record again",
+      "in": "PlayState"
+    }
+  ]
+}
