@@ -1,4 +1,4 @@
-/* Replay Demo: the lower screen and the 3D depth of the hand port (game/port.c).
+/* Replay Demo: the lower screen and the 3D depth (platform/flash/port_hooks.h).
    ADAPTATION: Flash has no second screen and no stereo picture; the left eye is the original frame; the lower screen
    shows the stage. */
 #include "platform/flash/port_hooks.h"
