@@ -43,15 +43,15 @@ void PlayState_create(PlayState *self)
 	FlxG_set_flashFramerate(60);
 	Mouse_hide((Mouse *)FlxG_mouse);
 	/* Set up the TILEMAP */
-	AS3_STORE_WB(FlxTilemap *, self->simpleTilemap, FlxTilemap_new());
+	AS3_STORE_FIELD(FlxTilemap *, self, self->simpleTilemap, FlxTilemap_new());
 	_t1 = as3_obj_str(Embed_bytes(PlayState_map_simple)), FlxTilemap_loadMap((FlxTilemap *)self->simpleTilemap, _t1, PlayState_img_autoChange, 25, 25, FlxTilemap_AUTO, 0, 1, 1);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->simpleTilemap);
 	AS3_NN(FlxTilemap *, self->simpleTilemap)->y -= 15;
 	/* Set up the cursor */
-	AS3_STORE_WB(FlxSprite *, self->theCursor, FlxSprite_makeGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), 6, 6, 0xFFFF0000u, false, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->theCursor, FlxSprite_makeGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), 6, 6, 0xFFFF0000u, false, NULL));
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->theCursor);
 	/* Set up the Player */
-	AS3_STORE_WB(FlxSprite *, self->thePlayer, FlxSprite_makeGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), 12, 12, 0xFF8CF1FFu, false, NULL));
+	AS3_STORE_FIELD(FlxSprite *, self, self->thePlayer, FlxSprite_makeGraphic((FlxSprite *)(FlxSprite_new(0, 0, NULL)), 12, 12, 0xFF8CF1FFu, false, NULL));
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->thePlayer)->maxVelocity)->x = 80;
 	/* Theses are pysics settings, */
 	AS3_NN(FlxPoint *, AS3_NN(FlxSprite *, self->thePlayer)->maxVelocity)->y = 200;
@@ -63,7 +63,7 @@ void PlayState_create(PlayState *self)
 	AS3_NN(FlxSprite *, self->thePlayer)->y = 200;
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->thePlayer);
 	/* Set up UI */
-	AS3_STORE_WB(FlxText *, self->hintText, FlxText_new(0, 268, 400, NULL, true));
+	AS3_STORE_FIELD(FlxText *, self, self->hintText, FlxText_new(0, 268, 400, NULL, true));
 	V_FlxSprite_set_color(self->hintText, 0xFF000000u);
 	FlxText_set_size(self->hintText, 12);
 	FlxGroup_add((FlxGroup *)self, (FlxBasic *)self->hintText);
