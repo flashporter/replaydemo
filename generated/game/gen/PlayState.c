@@ -116,11 +116,11 @@ void PlayState_init(PlayState *self)
 	if (PlayState_recording) {
 		FlxSprite_set_alpha(self->thePlayer, 1);
 		FlxSprite_set_alpha(self->theCursor, 1);
-		FlxText_set_text(self->hintText, "Recording: D-Pad : move, A : jump, Y : replay\nStylus moves and taps will also be recorded");
+		FlxText_set_text(self->hintText, NativeText_lang("PlayState.init#1", "Recording: Arrow Keys : move, X : jump, R : replay\nMouse move and click will also be recorded"));
 	} else if (PlayState_replaying) {
 		FlxSprite_set_alpha(self->thePlayer, 0.5);
 		FlxSprite_set_alpha(self->theCursor, 0.5);
-		FlxText_set_text(self->hintText, "Replaying: Press any button or touch the screen to stop and record again");
+		FlxText_set_text(self->hintText, NativeText_lang("PlayState.init#2", "Replaying: Press any key or mouse button to stop and record again"));
 	}
 }
 

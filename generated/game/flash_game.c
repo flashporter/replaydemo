@@ -15,4 +15,5 @@ static const FlashKey keys[] = {
 	{PORT_BTN_START, 32, NULL, NULL},
 	{PORT_BTN_START, 13, NULL, NULL},
 	{0, 0, NULL, NULL}};
-const FlashGame Flash_game = {"Replay Demo", "Preloader", 400, 300, 0xFFFFFF, 24.0, keys, {"PlayState", "thePlayer", 30}, NULL, false, false, NULL};
+static const char *const languages[] = {"en", "English", NULL};
+const FlashGame Flash_game = {"Replay Demo", "Preloader", 400, 300, 0xFFFFFF, 24.0, keys, {"PlayState", "thePlayer", 30}, NULL, false, false, languages};

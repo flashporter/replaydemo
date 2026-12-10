@@ -1,0 +1,3 @@
+MenuState.create#3	press A to test
+PlayState.init#1	Recording: D-Pad : move, A : jump, Y : replay\nStylus moves and taps will also be recorded
+PlayState.init#2	Replaying: Press any button or touch the screen to stop and record again
