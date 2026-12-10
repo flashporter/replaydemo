@@ -1,0 +1,8 @@
+{
+ "why": "the code's text of each id the tables name, written by port.py lang-scan: do not edit",
+ "code": {
+  "MenuState.create#3": "click to test",
+  "PlayState.init#1": "Recording: Arrow Keys : move, X : jump, R : replay\nMouse move and click will also be recorded",
+  "PlayState.init#2": "Replaying: Press any key or mouse button to stop and record again"
+ }
+}
