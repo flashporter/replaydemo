@@ -21,6 +21,7 @@ static const GameVT Feature_Replay_gvt = {
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
 	.DisplayObject_pixelContent = (void *)Sprite_pixelContent,
 	.DisplayObject_contentRecordable = (void *)Sprite_contentRecordable,
+	.DisplayObject_drawContent = (void *)Sprite_drawContent,
 	.EventDispatcher_holdsMethodsWeakly = (void *)EventDispatcher_holdsMethodsWeakly,
 	.IEventDispatcher_addEventListener = (void *)DisplayObject_addEventListener,
 	.IEventDispatcher_removeEventListener = (void *)DisplayObject_removeEventListener,
@@ -43,7 +44,6 @@ static const As3GcRef Feature_Replay_gcRefs[] = {
 	{(uint16_t)offsetof(Feature_Replay, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Feature_Replay, scale9Grid), 0},
 	{(uint16_t)offsetof(Feature_Replay, _cacheBd), 0},
-	{(uint16_t)offsetof(Feature_Replay, _cacheM), 0},
 	{(uint16_t)offsetof(Feature_Replay, _ct), 0},
 	{(uint16_t)offsetof(Feature_Replay, focusRect), 1},
 	{(uint16_t)offsetof(Feature_Replay, contextMenu), 1},
@@ -67,7 +67,7 @@ const As3Class Feature_Replay_class = {
 	"Feature_Replay", &FlxGame_class, (void *(*)(void))Feature_Replay_new,
 	.gvt = &Feature_Replay_gvt,
 	.gcRefs = Feature_Replay_gcRefs,
-	.gcRefCount = 33,
+	.gcRefCount = 32,
 };
 
 Feature_Replay *Feature_Replay_new(void)
