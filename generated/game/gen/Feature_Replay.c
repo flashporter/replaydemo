@@ -14,6 +14,8 @@ static const GameVT Feature_Replay_gvt = {
 	.DisplayObject_set_width = (void *)DisplayObject_set_width,
 	.DisplayObject_get_height = (void *)DisplayObject_get_height,
 	.DisplayObject_set_height = (void *)DisplayObject_set_height,
+	.DisplayObject_contentHitTest = (void *)Sprite_contentHitTest,
+	.DisplayObject_hitTestLocal = (void *)DisplayObjectContainer_hitTestLocal,
 	.DisplayObject_hitTestPoint = (void *)DisplayObjectContainer_hitTestPoint,
 	.DisplayObject_renderTree = (void *)DisplayObjectContainer_renderTree,
 	.DisplayObject_contentCacheKey = (void *)Sprite_contentCacheKey,
@@ -26,16 +28,53 @@ static const GameVT Feature_Replay_gvt = {
 	.IEventDispatcher_hasEventListener = (void *)EventDispatcher_hasEventListener,
 	.IEventDispatcher_willTrigger = (void *)EventDispatcher_willTrigger,
 };
+static const As3GcRef Feature_Replay_gcRefs[] = {
+	{(uint16_t)offsetof(Feature_Replay, _listeners), 1},
+	{(uint16_t)offsetof(Feature_Replay, _dispatchTarget), 1},
+	{(uint16_t)offsetof(Feature_Replay, name), 0},
+	{(uint16_t)offsetof(Feature_Replay, _mask), 0},
+	{(uint16_t)offsetof(Feature_Replay, _maskOwner), 0},
+	{(uint16_t)offsetof(Feature_Replay, _parent), 0},
+	{(uint16_t)offsetof(Feature_Replay, loadedBy), 0},
+	{(uint16_t)offsetof(Feature_Replay, blendMode), 0},
+	{(uint16_t)offsetof(Feature_Replay, filters), 0},
+	{(uint16_t)offsetof(Feature_Replay, scrollRect), 0},
+	{(uint16_t)offsetof(Feature_Replay, opaqueBackground), 1},
+	{(uint16_t)offsetof(Feature_Replay, accessibilityProperties), 1},
+	{(uint16_t)offsetof(Feature_Replay, scale9Grid), 0},
+	{(uint16_t)offsetof(Feature_Replay, _cacheBd), 0},
+	{(uint16_t)offsetof(Feature_Replay, _cacheM), 0},
+	{(uint16_t)offsetof(Feature_Replay, _ct), 0},
+	{(uint16_t)offsetof(Feature_Replay, focusRect), 1},
+	{(uint16_t)offsetof(Feature_Replay, contextMenu), 1},
+	{(uint16_t)offsetof(Feature_Replay, _children), 0},
+	{(uint16_t)offsetof(Feature_Replay, hitArea), 0},
+	{(uint16_t)offsetof(Feature_Replay, soundTransform), 1},
+	{(uint16_t)offsetof(Feature_Replay, _graphics), 0},
+	{(uint16_t)offsetof(Feature_Replay, _state), 0},
+	{(uint16_t)offsetof(Feature_Replay, _mouse), 0},
+	{(uint16_t)offsetof(Feature_Replay, _iState), 0},
+	{(uint16_t)offsetof(Feature_Replay, _requestedState), 0},
+	{(uint16_t)offsetof(Feature_Replay, _focus), 0},
+	{(uint16_t)offsetof(Feature_Replay, _soundTray), 0},
+	{(uint16_t)offsetof(Feature_Replay, _soundTrayBars), 0},
+	{(uint16_t)offsetof(Feature_Replay, _debugger), 0},
+	{(uint16_t)offsetof(Feature_Replay, _replay), 0},
+	{(uint16_t)offsetof(Feature_Replay, _replayCancelKeys), 0},
+	{(uint16_t)offsetof(Feature_Replay, _replayCallback), 1},
+};
 const As3Class Feature_Replay_class = {
 	"Feature_Replay", &FlxGame_class, (void *(*)(void))Feature_Replay_new,
 	.gvt = &Feature_Replay_gvt,
+	.gcRefs = Feature_Replay_gcRefs,
+	.gcRefCount = 33,
 };
 
 Feature_Replay *Feature_Replay_new(void)
 {
 	if (!Feature_Replay_inited)
 		Feature_Replay_static_init();
-	Feature_Replay *self = as3_alloc_obj(sizeof *self);
+	Feature_Replay *self = as3_alloc_class_obj(sizeof *self);
 	self->klass = &Feature_Replay_class;
 	EventDispatcher_fields((EventDispatcher *)self);
 	DisplayObject_fields((DisplayObject *)self);
