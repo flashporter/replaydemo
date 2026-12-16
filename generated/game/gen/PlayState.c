@@ -84,6 +84,8 @@ void PlayState_create(PlayState *self)
 
 void PlayState_update(PlayState *self)
 {
+	FlxSprite *_t1;
+	FlxSprite *_t2;
 	AS3_SELF(self);
 	FlxG_collide((FlxBasic *)self->simpleTilemap, (FlxBasic *)self->thePlayer, any_obj(NULL));
 	/* Update the player */
@@ -110,9 +112,9 @@ void PlayState_update(PlayState *self)
 	}
 	SUPER(FlxGroup_update((FlxGroup *)self));
 	/* Update the red block cursor */
-	AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->theCursor)->scale, FlxPoint_new(1, 1));
+	_t1 = self->theCursor, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t1), AS3_NN(FlxSprite *, _t1)->scale, FlxPoint_new(1, 1));
 	if (Mouse_pressed((Mouse *)FlxG_mouse)) {
-		AS3_STORE_WB(FlxPoint *, AS3_NN(FlxSprite *, self->theCursor)->scale, FlxPoint_new(2, 2));
+		_t2 = self->theCursor, AS3_STORE_FIELD(FlxPoint *, AS3_NN(FlxSprite *, _t2), AS3_NN(FlxSprite *, _t2)->scale, FlxPoint_new(2, 2));
 	}
 	AS3_NN(FlxSprite *, self->theCursor)->x = AS3_NN(Mouse *, FlxG_mouse)->screenX;
 	AS3_NN(FlxSprite *, self->theCursor)->y = AS3_NN(Mouse *, FlxG_mouse)->screenY;
@@ -123,15 +125,19 @@ void PlayState_update(PlayState *self)
  */
 void PlayState_init(PlayState *self)
 {
+	FlxText *_t1;
+	const char *_t2;
+	FlxText *_t3;
+	const char *_t4;
 	AS3_SELF(self);
 	if (PlayState_recording) {
 		FlxSprite_set_alpha(self->thePlayer, 1);
 		FlxSprite_set_alpha(self->theCursor, 1);
-		FlxText_set_text(self->hintText, NativeText_lang("PlayState.init#1", "Recording: Arrow Keys : move, X : jump, R : replay\nMouse move and click will also be recorded"));
+		_t1 = self->hintText, FlxText_set_text(_t1, (_t2 = NativeText_lang("PlayState.init#1", "Recording: Arrow Keys : move, X : jump, R : replay\nMouse move and click will also be recorded")));
 	} else if (PlayState_replaying) {
 		FlxSprite_set_alpha(self->thePlayer, 0.5);
 		FlxSprite_set_alpha(self->theCursor, 0.5);
-		FlxText_set_text(self->hintText, NativeText_lang("PlayState.init#2", "Replaying: Press any key or mouse button to stop and record again"));
+		_t3 = self->hintText, FlxText_set_text(_t3, (_t4 = NativeText_lang("PlayState.init#2", "Replaying: Press any key or mouse button to stop and record again")));
 	}
 }
 
