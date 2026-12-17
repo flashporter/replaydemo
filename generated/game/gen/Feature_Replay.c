@@ -43,6 +43,7 @@ static const As3GcRef Feature_Replay_gcRefs[] = {
 	{(uint16_t)offsetof(Feature_Replay, opaqueBackground), 1},
 	{(uint16_t)offsetof(Feature_Replay, accessibilityProperties), 1},
 	{(uint16_t)offsetof(Feature_Replay, scale9Grid), 0},
+	{(uint16_t)offsetof(Feature_Replay, _clipBd), 0},
 	{(uint16_t)offsetof(Feature_Replay, _cacheBd), 0},
 	{(uint16_t)offsetof(Feature_Replay, _ct), 0},
 	{(uint16_t)offsetof(Feature_Replay, focusRect), 1},
@@ -67,7 +68,7 @@ const As3Class Feature_Replay_class = {
 	"Feature_Replay", &FlxGame_class, (void *(*)(void))Feature_Replay_new,
 	.gvt = &Feature_Replay_gvt,
 	.gcRefs = Feature_Replay_gcRefs,
-	.gcRefCount = 32,
+	.gcRefCount = 33,
 };
 
 Feature_Replay *Feature_Replay_new(void)
